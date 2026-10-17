@@ -9,12 +9,15 @@ import DirectionsCarIcon from "@mui/icons-material/DirectionsCar";
 import CarRepairIcon from "@mui/icons-material/CarRepair";
 import Reveal from "../Body/Reveal.jsx";
 import Spinner from "../Body/Spinner.jsx";
+import MapView from "../Body/MapView.jsx";
+import { geocodeAddress } from "../Body/MapView.jsx";
 
 const Parking = () => {
   const navigate = useNavigate();
   const { id } = useParams();
   const { user } = useAuth();
   const [parking, setParking] = useState(null);
+  const [locationCordinates, setLocationCordinates] = useState(null);
 
   useEffect(() => {
     if (!user || user == null) {
@@ -30,6 +33,9 @@ const Parking = () => {
       })
       .then((res) => {
         setParking(res.data);
+        geocodeAddress(res.data.location).then((res) =>
+          setLocationCordinates(res),
+        );
       })
       .catch((error) => {
         if (error.response?.status === 401) {
@@ -173,6 +179,11 @@ const Parking = () => {
           </div>
         </div>
       </Reveal>
+
+      <div className="parking-location">
+        <h5>{parking.location}</h5>
+        <MapView location={locationCordinates} />
+      </div>
 
       <Reveal>
         {user && parking.user && user._id === parking.user._id ? (
