@@ -3,7 +3,10 @@ import { Suspense, lazy, useEffect, useRef } from "react";
 import Lenis from "lenis";
 import Navbar from "./components/Body/Navbar.jsx";
 import Footer from "./components/Body/Footer.jsx";
+<<<<<<< HEAD
 import ScrollToTop from "./components/Body/ScrollToTop.jsx";
+=======
+>>>>>>> 509e7896ef11605ab561c427f8359049a47136b6
 import "./App.css";
 
 // Lazy Loading Components for Performance
@@ -57,7 +60,10 @@ const App = () => {
     <div className="App">
       <Navbar />
 
+<<<<<<< HEAD
       <ScrollToTop />
+=======
+>>>>>>> 509e7896ef11605ab561c427f8359049a47136b6
       {/* Suspense to handle lazy loading fallback */}
       <Suspense fallback={<Spinner />}>
         <Routes>
