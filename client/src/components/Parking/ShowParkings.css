@@ -1,0 +1,136 @@
+.Parkings {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 0.5rem;
+}
+
+.parking-card {
+  background-color: #00ff6656;
+  border-radius: 1rem 1rem 0 0;
+  transition-duration: 0.3s;
+}
+
+.parking-card:hover {
+  box-shadow: 0 0 8px rgb(9, 9, 9);
+  cursor: pointer;
+}
+
+.electric-true {
+  background-color: #28a9ff9a;
+}
+
+.parking-open-false {
+  background-color: rgba(255, 72, 72, 0.533);
+}
+
+.parking-img-div {
+  width: 100%;
+  height: 18rem;
+}
+
+.parking-img {
+  border-radius: 10px 10px 0 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail {
+  padding: 0.5rem;
+}
+
+.parking-details {
+  display: flex;
+  justify-content: space-between;
+}
+
+.parking-sub-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin: 0;
+}
+
+.parking-sub-details div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.parking-name {
+  font-size: 1.2rem;
+  color: rgba(0, 0, 0, 0.65);
+  font-weight: 700;
+}
+
+.parking-status {
+  font-style: italic;
+  font-size: 0.8rem !important;
+}
+
+.parking-status-open {
+  color: rgb(0, 59, 0);
+}
+
+.parking-status-close {
+  color: rgb(113, 0, 0);
+}
+
+.parking-user-details {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.parking-user-details img {
+  height: 3rem;
+  width: 3rem;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1.5px solid white;
+}
+
+.parking-user-details h3 {
+  font-size: 1.2rem;
+  color: rgba(0, 0, 0, 0.7);
+  font-weight: 600;
+}
+
+.parking-sub-details div p {
+  font-size: 0.8rem;
+  color: rgba(0, 0, 0, 0.75);
+  margin: 0;
+}
+
+.parking-date-div {
+  display: flex;
+  flex-direction: row-reverse;
+  font-style: italic;
+  font-size: 0.1rem;
+}
+
+.parking-date-createdAt {
+  font-size: 0.8rem !important;
+  color: rgba(22, 22, 22, 0.441) !important;
+}
+
+/* ✅ Responsive Navbar with Menu Button */
+@media (max-width: 840px) {
+  .Parkings {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 510px) {
+  .Parkings {
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1rem;
+    padding: 0.3rem;
+  }
+
+  .parking-img-div {
+    width: 100%;
+    height: 20rem;
+  }
+}
